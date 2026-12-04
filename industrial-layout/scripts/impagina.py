@@ -31,6 +31,7 @@ var = opt.get('variante') or d.get('variante')
 vars_ = list(d.get('varianti', {})) or [None]
 ST = stile(d, opt.get('stile'))
 LANG = opt.get('lingua') or d.get('lingua') or 'it'
+import lingua; lingua.EXTRA.update(d.get('traduzioni', {}))
 P = d.get('impaginazione', {})
 esc = lambda s: html.escape(str(s))
 rgb = lambda c: '#%02x%02x%02x' % tuple(c)

@@ -28,6 +28,7 @@ d = load(src)
 var = args[2] if len(args) > 2 else d.get('variante')
 ST = stile(d, st_name)
 LANG = LANG or d.get('lingua') or 'it'
+import lingua; lingua.EXTRA.update(d.get('traduzioni', {}))
 T = lambda x: tr_lang(x, LANG)
 here = os.path.dirname(os.path.abspath(src))
 M = {m['id']: m for m in d['macchine']}
@@ -150,7 +151,7 @@ for i in ids:
         outline(rect(m, pose, m['rispetto']), 'RISPETTI', dashed=True)
     tri = [to_world(pose, x, y) for x, y in ((-0.5 * s, -P / 2), (0.5 * s, -P / 2), (0, -P / 2 - 0.8 * s))]  # operator side
     fill(Polygon(tri), lay, rgb=BRAND if i in new else ST['esistente'])
-    msp.add_mtext(f"{i}\\P{m.get('nome', '')}\\P{L}x{P} h{H}", dxfattribs={'layer': 'TESTI', 'char_height': s, 'attachment_point': 5}).set_location(pose[:2])
+    msp.add_mtext(f"{i}\\P{T(m.get('nome', ''))}\\P{L}x{P} h{H}", dxfattribs={'layer': 'TESTI', 'char_height': s, 'attachment_point': 5}).set_location(pose[:2])
     for a in m.get('attacchi', []):
         msp.add_circle(to_world(pose, *a['xyz'][:2]), s * 0.25, dxfattribs={'layer': 'COLLEGAMENTI'})
 

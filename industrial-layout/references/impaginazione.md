@@ -48,3 +48,4 @@ Open the PNG (first page) and look for: text spilling out of a box, a missing or
 
 ## Language
 `--lingua en` (or `"lingua": "en"` in layout.json) prints every sheet, plan and check message in English, with decimal points; default `it`. Files get an `_en` suffix. Names you write in layout.json (project, client, machines, notes, flows) are printed as written: write them in English for a foreign client. Translations live in `scripts/lingua.py`.
+Your own words (project, client, machines, flows, notes, zones) go into English through `"traduzioni": {"Riempitrice": "Filler", ...}` in layout.json; they are also replaced inside longer texts. See the example.

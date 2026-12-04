@@ -45,3 +45,4 @@ Apri il PNG (prima pagina) e cerca: testo che esce da un riquadro, logo mancante
 
 ## Lingua
 `--lingua en` (o `"lingua": "en"` nel layout.json) stampa fogli, pianta e messaggi dei controlli in inglese, con il punto decimale; predefinita `it`. I file prendono il suffisso `_en`. I nomi scritti nel layout.json (progetto, cliente, macchine, note, flussi) restano come scritti: per un cliente estero scrivili in inglese. Le traduzioni sono in `scripts/lingua.py`.
+Le tue parole (progetto, cliente, macchine, flussi, note, zone) vanno in inglese con `"traduzioni": {"Riempitrice": "Filler", ...}` nel layout.json; vengono sostituite anche dentro testi più lunghi. Vedi l'esempio.

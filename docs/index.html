@@ -68,7 +68,10 @@ pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;paddin
 footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 @media(max-width:860px){.g3,.g4,.g2,.kpis{grid-template-columns:1fr 1fr}ul.chk{columns:1}nav a:not(.cta){display:none}}
 @media(max-width:560px){.g3,.g4,.g2,.kpis{grid-template-columns:1fr}}
-#lang{background:none;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:5px 12px;font:500 13px var(--mono);cursor:pointer}
+#lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+#lang button{background:none;border:0;color:var(--muted);font:600 12px var(--mono);letter-spacing:.08em;padding:5px 11px;border-radius:999px;cursor:pointer;transition:.2s}
+#lang button:hover{color:var(--soft)}
+#lang button[aria-pressed=true]{background:var(--accent);color:#030B1C}
 table.dep{width:100%;border-collapse:collapse;font-size:15px}table.dep th{text-align:left;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 14px 10px 0;border-bottom:1px solid var(--line2,#313A4C)}table.dep td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}table.dep code{font:13px/1.5 var(--mono);color:var(--text)}
 @media(max-width:760px){table.dep td:nth-child(2){display:none}}
 </style>
@@ -76,14 +79,14 @@ table.dep{width:100%;border-collapse:collapse;font-size:15px}table.dep th{text-a
 <body>
 <nav><div class="wrap"><b><img src="assets/logo.svg" alt="">Industrial Layout</b>
 <a href="#livelli"><span class="i18n" data-en="Levels">Livelli</span></a><a href="#controlli"><span class="i18n" data-en="Checks">Controlli</span></a><a href="#flussi"><span class="i18n" data-en="Flows">Flussi</span></a><a href="#fogli"><span class="i18n" data-en="Sheets">Fogli</span></a>
-<button id="lang" aria-label="Language / Lingua">EN</button><a class="cta" href="https://github.com/mariomele/industrial-layout">GitHub</a></div></nav>
+<div id="lang" role="group" aria-label="Language / Lingua"><button data-l="it">IT</button><button data-l="en">EN</button></div><a class="cta" href="https://github.com/mariomele/industrial-layout">GitHub</a></div></nav>
 
 <header class="wrap">
   <div class="eyebrow"><span class="i18n" data-en="Claude Code skill · FreeCAD · Blender">Skill per Claude Code · FreeCAD · Blender</span></div>
   <h1>Industrial <em>Layout</em></h1>
   <p class="sub"><span class="i18n" data-en="Show your client where the machine goes: checked 2D and 3D machine layouts, with FreeCAD and Blender.">Mostra al cliente dove va la macchina: layout di macchine in 2D e 3D, controllati, con FreeCAD e Blender.</span></p>
   <p class="lead"><span class="i18n" data-en="Site photos and measurements, the building drawing or a phone scan, and the machine models. Out comes a checked 2D and 3D layout, made with real CAD, ready to attach to the quote. No CAD skills needed.">Foto e misure prese in sito, la pianta del capannone o una scansione col telefono, e i modelli delle macchine. Ne esce un layout controllato in 2D e 3D, fatto con CAD veri, pronto da allegare al preventivo. Senza conoscere il CAD.</span></p>
-  <div class="hero"><img src="assets/examples/tavola.jpg" alt="Tavola A3 di layout: pianta in scala, legenda, tabella macchine, controlli e cartiglio" fetchpriority="high"></div>
+  <div class="hero"><img src="assets/examples/tavola.jpg" alt="Tavola A3 di layout: pianta in scala, legenda, tabella macchine, controlli e cartiglio" data-alt-en="A3 layout sheet: plan to scale, legend, machine table, checks and title block" data-alt-it="Tavola A3 di layout: pianta in scala, legenda, tabella macchine, controlli e cartiglio" fetchpriority="high"></div>
 </header>
 
 <section id="livelli"><div class="wrap">
@@ -91,14 +94,14 @@ table.dep{width:100%;border-collapse:collapse;font-size:15px}table.dep th{text-a
   <h2><span class="i18n" data-en="From a row of machines to the whole hall in 3D">Dalla fila di macchine al capannone in 3D</span></h2>
   <p class="sub"><span class="i18n" data-en="Start from whatever you have. The more you have, the closer the layout gets to reality.">Si parte dal materiale che c'è. Più se ne ha, più il layout è vicino al vero.</span></p>
   <div class="grid g3">
-    <div class="card"><span class="num">01 · BASE</span><h3><span class="i18n" data-en="Machines in a row">Le macchine in fila</span></h3><p><span class="i18n" data-en="Just your machines, with the order and orientation to try. Total line footprint and connections, no building.">Solo le tue macchine, con l'ordine e l'orientamento da provare. Ingombro totale della linea e collegamenti, senza il locale.</span></p></div>
-    <div class="card"><span class="num">02 · INTERMEDIO</span><h3><span class="i18n" data-en="2D plan in the hall">Pianta 2D nel locale</span></h3><p><span class="i18n" data-en="The client's hall to scale, with the machines already there, pillars, doors, forklift aisles, utilities and service areas. Layered DXF for their engineering office.">Il capannone del cliente in scala, con le macchine che ha già, pilastri, porte, corsie dei carrelli, utenze e spazi di servizio. DXF a layer per il suo ufficio tecnico.</span></p></div>
-    <div class="card"><span class="num">03 · AVANZATO</span><h3><span class="i18n" data-en="All of it in 3D">Tutto in 3D</span></h3><p><span class="i18n" data-en="Real models, a scan of the hall (Polycam, LiDAR, laser scanner), beams and cranes, 3D clashes in FreeCAD, renders and GLB in Blender.">Modelli veri, scansione del capannone (Polycam, LiDAR, laser scanner), travi e carroponte, interferenze 3D in FreeCAD, render e GLB in Blender.</span></p></div>
+    <div class="card"><span class="num"><span class="i18n" data-en="01 · BASE">01 · BASE</span></span><h3><span class="i18n" data-en="Machines in a row">Le macchine in fila</span></h3><p><span class="i18n" data-en="Just your machines, with the order and orientation to try. Total line footprint and connections, no building.">Solo le tue macchine, con l'ordine e l'orientamento da provare. Ingombro totale della linea e collegamenti, senza il locale.</span></p></div>
+    <div class="card"><span class="num"><span class="i18n" data-en="02 · INTERMEDIATE">02 · INTERMEDIO</span></span><h3><span class="i18n" data-en="2D plan in the hall">Pianta 2D nel locale</span></h3><p><span class="i18n" data-en="The client's hall to scale, with the machines already there, pillars, doors, forklift aisles, utilities and service areas. Layered DXF for their engineering office.">Il capannone del cliente in scala, con le macchine che ha già, pilastri, porte, corsie dei carrelli, utenze e spazi di servizio. DXF a layer per il suo ufficio tecnico.</span></p></div>
+    <div class="card"><span class="num"><span class="i18n" data-en="03 · ADVANCED">03 · AVANZATO</span></span><h3><span class="i18n" data-en="All of it in 3D">Tutto in 3D</span></h3><p><span class="i18n" data-en="Real models, a scan of the hall (Polycam, LiDAR, laser scanner), beams and cranes, 3D clashes in FreeCAD, renders and GLB in Blender.">Modelli veri, scansione del capannone (Polycam, LiDAR, laser scanner), travi e carroponte, interferenze 3D in FreeCAD, render e GLB in Blender.</span></p></div>
   </div>
   <div class="grid g3" style="margin-top:18px">
-    <figure><img src="assets/examples/3d_vista_34_a.jpg" alt="Vista 3D del layout" loading="lazy"><figcaption><span class="i18n" data-en="Overview">Vista d'insieme</span></figcaption></figure>
-    <figure><img src="assets/examples/3d_occhio.jpg" alt="Vista ad altezza d'uomo" loading="lazy"><figcaption><span class="i18n" data-en="At eye level, as the client will see it">Ad altezza d'uomo, come la vedrà il cliente</span></figcaption></figure>
-    <figure><img src="assets/examples/3d_blueprint.jpg" alt="Vista 3D in stile blueprint" loading="lazy"><figcaption><span class="i18n" data-en="Same layout, blueprint style">Stesso layout, stile blueprint</span></figcaption></figure>
+    <figure><img src="assets/examples/3d_vista_34_a.jpg" alt="Vista 3D del layout" data-alt-en="3D view of the layout" data-alt-it="Vista 3D del layout" loading="lazy"><figcaption><span class="i18n" data-en="Overview">Vista d'insieme</span></figcaption></figure>
+    <figure><img src="assets/examples/3d_occhio.jpg" alt="Vista ad altezza d'uomo" data-alt-en="Eye-level view" data-alt-it="Vista ad altezza d'uomo" loading="lazy"><figcaption><span class="i18n" data-en="At eye level, as the client will see it">Ad altezza d'uomo, come la vedrà il cliente</span></figcaption></figure>
+    <figure><img src="assets/examples/3d_blueprint.jpg" alt="Vista 3D in stile blueprint" data-alt-en="3D view, blueprint style" data-alt-it="Vista 3D in stile blueprint" loading="lazy"><figcaption><span class="i18n" data-en="Same layout, blueprint style">Stesso layout, stile blueprint</span></figcaption></figure>
   </div>
 </div></section>
 
@@ -120,10 +123,10 @@ table.dep{width:100%;border-collapse:collapse;font-size:15px}table.dep th{text-a
   <p class="sub"><span class="i18n" data-en="Product, material and people routes, computed around machines, pillars and conveyors. Metres and minutes per shift, forklift/people crossings, and a before/after sheet to show the client.">I percorsi di prodotto, materiale e personale, calcolati attorno a macchine, pilastri e nastri. Metri e minuti per turno, incroci fra carrelli e persone, e un foglio prima/dopo da mostrare al cliente.</span></p>
   <p><span class="tag"><i style="background:var(--green)"></i><span class="i18n" data-en="Product">Prodotto</span></span><span class="tag"><i style="background:var(--orange)"></i><span class="i18n" data-en="Material">Materiale</span></span><span class="tag"><i style="background:var(--violet)"></i><span class="i18n" data-en="People">Personale</span></span></p>
   <div class="grid g2" style="margin-top:22px">
-    <figure><img src="assets/examples/flussi_prima.jpg" alt="Flussi nella disposizione di partenza" loading="lazy"><figcaption><span class="i18n" data-en="Before">Prima</span></figcaption></figure>
-    <figure><img src="assets/examples/flussi_dopo.jpg" alt="Flussi nella disposizione proposta" loading="lazy"><figcaption><span class="i18n" data-en="After">Dopo</span></figcaption></figure>
+    <figure><img src="assets/examples/flussi_prima.jpg" alt="Flussi nella disposizione di partenza" data-alt-en="Flows in the starting layout" data-alt-it="Flussi nella disposizione di partenza" loading="lazy"><figcaption><span class="i18n" data-en="Before">Prima</span></figcaption></figure>
+    <figure><img src="assets/examples/flussi_dopo.jpg" alt="Flussi nella disposizione proposta" data-alt-en="Flows in the proposed layout" data-alt-it="Flussi nella disposizione proposta" loading="lazy"><figcaption><span class="i18n" data-en="After">Dopo</span></figcaption></figure>
   </div>
-  <figure style="margin-top:18px"><img src="assets/examples/flussi.jpg" alt="Foglio A3 prima/dopo con numeri chiave e tabella per flusso" loading="lazy"><figcaption><span class="i18n" data-en="A3 before/after sheet: key figures green when they improve, red when they get worse">Foglio A3 prima/dopo: numeri chiave in verde se migliorano, in rosso se peggiorano</span></figcaption></figure>
+  <figure style="margin-top:18px"><img src="assets/examples/flussi.jpg" alt="Foglio A3 prima/dopo con numeri chiave e tabella per flusso" data-alt-en="A3 before/after sheet with key figures and a table per flow" data-alt-it="Foglio A3 prima/dopo con numeri chiave e tabella per flusso" loading="lazy"><figcaption><span class="i18n" data-en="A3 before/after sheet: key figures green when they improve, red when they get worse">Foglio A3 prima/dopo: numeri chiave in verde se migliorano, in rosso se peggiorano</span></figcaption></figure>
 </div></section>
 
 <section id="fogli"><div class="wrap">
@@ -131,8 +134,8 @@ table.dep{width:100%;border-collapse:collapse;font-size:15px}table.dep th{text-a
   <h2><span class="i18n" data-en="Finished down to the details, ready for the client">Curati nei dettagli, pronti per il cliente</span></h2>
   <p class="sub"><span class="i18n" data-en="A3 sheet at true scale, A4 one-pager for email, multi-page presentation, flow sheet. Logo, automatic legend, machine table, key figures, title block with revisions and client approval signature.">Tavola A3 in scala vera, scheda A4 da mandare via mail, presentazione a più pagine, foglio flussi. Logo, legenda automatica, tabella macchine, dati, cartiglio con revisioni e firma di approvazione del cliente.</span></p>
   <div class="grid g2">
-    <figure><img src="assets/examples/tavola_blueprint.jpg" alt="Tavola A3 in stile blueprint" loading="lazy"><figcaption><span class="i18n" data-en="A3 sheet, blueprint style">Tavola A3, stile blueprint</span></figcaption></figure>
-    <figure><img src="assets/examples/presentazione.jpg" alt="Copertina della presentazione" loading="lazy"><figcaption><span class="i18n" data-en="Presentation: cover with the render">Presentazione: copertina con il render</span></figcaption></figure>
+    <figure><img src="assets/examples/tavola_blueprint.jpg" alt="Tavola A3 in stile blueprint" data-alt-en="A3 sheet, blueprint style" data-alt-it="Tavola A3 in stile blueprint" loading="lazy"><figcaption><span class="i18n" data-en="A3 sheet, blueprint style">Tavola A3, stile blueprint</span></figcaption></figure>
+    <figure><img src="assets/examples/presentazione.jpg" alt="Copertina della presentazione" data-alt-en="Presentation cover" data-alt-it="Copertina della presentazione" loading="lazy"><figcaption><span class="i18n" data-en="Presentation: cover with the render">Presentazione: copertina con il render</span></figcaption></figure>
   </div>
   <div class="grid g4" style="margin-top:18px">
     <figure><img src="assets/examples/stile_bianco.jpg" alt="" loading="lazy"><figcaption><span class="i18n" data-en="White · print">Bianco · stampa</span></figcaption></figure>
@@ -157,8 +160,8 @@ bash ~/.claude/skills/industrial-layout/scripts/check_deps.sh   # OK / MANCA</pr
 <script>
 // EN/IT: Italian in the markup, English in data-en; starts from the browser language
 const els=[...document.querySelectorAll('.i18n')];els.forEach(e=>e.dataset.it=e.innerHTML);
-const set=l=>{document.documentElement.lang=l;els.forEach(e=>e.innerHTML=e.dataset[l]);document.getElementById('lang').textContent=l==='it'?'EN':'IT';localStorage.lang=l};
-document.getElementById('lang').onclick=()=>set(document.documentElement.lang==='it'?'en':'it');
+const set=l=>{document.documentElement.lang=l;els.forEach(e=>e.innerHTML=e.dataset[l]);document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.querySelectorAll('[data-alt-en]').forEach(i=>i.alt=i.dataset['alt'+(l==='en'?'En':'It')]);localStorage.lang=l};
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>set(b.dataset.l));
 set(localStorage.lang||(navigator.language.startsWith('it')?'it':'en'));
 </script>
 </body>

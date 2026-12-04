@@ -4,7 +4,12 @@
   "livello": "avanzato",
   "colore": "#00498a",
   "spazio": {
-    "pianta": [[0, 0], [24000, 0], [24000, 12000], [0, 12000]],
+    "pianta": [
+      [0, 0],
+      [24000, 0],
+      [24000, 12000],
+      [0, 12000]
+    ],
     "altezza": 6000,
     "pilastri": [
       {
@@ -30,19 +35,32 @@
       {
         "id": "Corsia carrelli",
         "tipo": "corsia",
-        "linea": [[20000, 0], [20000, 12000]],
+        "linea": [
+          [20000, 0],
+          [20000, 12000]
+        ],
         "larghezza": 3000
       },
       {
         "id": "Quadro elettrico",
         "tipo": "vietata",
-        "poligono": [[0, 10500], [1500, 10500], [1500, 12000], [0, 12000]]
+        "poligono": [
+          [0, 10500],
+          [1500, 10500],
+          [1500, 12000],
+          [0, 12000]
+        ]
       }
     ],
     "travi": [
       {
         "id": "Carroponte",
-        "poligono": [[0, 2000], [18000, 2000], [18000, 2600], [0, 2600]],
+        "poligono": [
+          [0, 2000],
+          [18000, 2000],
+          [18000, 2600],
+          [0, 2600]
+        ],
         "quota": 4200
       }
     ],
@@ -116,7 +134,10 @@
       "stato": "nuova",
       "dim": [2500, 1400, 1900],
       "rispetto": [1000, 800, 0, 600],
-      "moduli": [[1500, 1400, 1900], [1000, 1400, 1600]],
+      "moduli": [
+        [1500, 1400, 1900],
+        [1000, 1400, 1600]
+      ],
       "attacchi": [
         {
           "id": "in",
@@ -276,5 +297,31 @@
       ],
       "viaggi": 8
     }
-  ]
+  ],
+  "traduzioni": {
+    "Esempio - linea di confezionamento": "Example - packaging line",
+    "Cliente di prova": "Test client",
+    "Stabilimento di Imola": "Imola plant",
+    "Riempitrice": "Filler",
+    "Tappatrice": "Capper",
+    "Etichettatrice": "Labeller",
+    "Fardellatrice esistente": "Existing shrink wrapper",
+    "Altezza utile sotto catena 6,0 m; carroponte a 4,2 m sotto trave.": "Clear height under truss 6.0 m; overhead crane at 4.2 m under the beam.",
+    "Aria 6 bar": "Air 6 bar",
+    "Quadro 400V": "Panel 400V",
+    "Quadro elettrico": "Electrical panel",
+    "Corsia carrelli": "Forklift aisle",
+    "Portone": "Gate",
+    "Carroponte": "Overhead crane",
+    "Magazzino imballi": "Packaging store",
+    "Ufficio qualità": "Quality office",
+    "Officine Esempio": "Officine Esempio",
+    "Via dell'Industria 1, Bologna": "Via dell'Industria 1, Bologna, Italy",
+    "Linea": "Line",
+    "Preforme a M1": "Preforms to M1",
+    "Tappi a M2": "Caps to M2",
+    "Etichette a M3": "Labels to M3",
+    "Operatore di linea": "Line operator",
+    "Controllo qualità": "Quality check"
+  }
 }

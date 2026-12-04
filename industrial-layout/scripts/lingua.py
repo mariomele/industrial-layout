@@ -83,12 +83,17 @@ PAT = [  # (regex on the Italian text, English replacement function)
     (r'(.+) attraversa (pilastro) (.+)', lambda m: f'{m[1]} crosses {w(m[2])} {m[3]}'),
 ]
 PAT = [(re.compile(p), f) for p, f in PAT]
+EXTRA = {}  # project words from layout.json "traduzioni": {"testo italiano": "English text"}
 
 
 def tr(s, lang='en'):
     if lang != 'en' or not s.strip():
         return s
     t = s.strip()
+    for k in sorted(EXTRA, key=len, reverse=True):  # project words, also inside longer texts
+        t2 = re.sub(r'(?<!\w)' + re.escape(k) + r'(?!\w)', EXTRA[k], t)
+        if t2 != t:
+            s, t = s.replace(t, t2), t2
     out = EN.get(t)
     if out is None:
         for p, f in PAT:
