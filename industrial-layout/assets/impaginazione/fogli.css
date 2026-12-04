@@ -1,0 +1,136 @@
+/* Paginated layout sheets. Colours come from the style (bianco, nero, panna, blueprint) as CSS variables set by impagina.py. */
+@page { margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg);
+       font-size: 7.2pt; line-height: 1.35; font-feature-settings: "tnum" 1, "lnum" 1; -webkit-font-smoothing: antialiased; }
+.page { position: relative; overflow: hidden; background: var(--bg); page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.a3l { width: 420mm; height: 297mm; padding: 10mm; }
+.a4p { width: 210mm; height: 297mm; padding: 10mm; }
+.frame { position: relative; width: 100%; height: 100%; border: 0.5mm solid var(--ink); }
+.frame::after { content: ""; position: absolute; inset: 1.2mm; border: 0.15mm solid var(--line); pointer-events: none; }
+
+/* small caps labels and numbers */
+.k { font-size: 5.6pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.v { font-size: 8pt; font-weight: 500; }
+.num { font-variant-numeric: tabular-nums; }
+h1 { font-size: 15pt; font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
+h2 { font-size: 6pt; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--ink);
+     padding-bottom: 1.2mm; margin-bottom: 1.8mm; border-bottom: 0.25mm solid var(--ink); display: flex; justify-content: space-between; }
+h2 span { color: var(--muted); font-weight: 400; letter-spacing: 0.08em; }
+.accent { color: var(--accent); }
+
+/* tavola A3: drawing on the left, information column on the right */
+.tavola { display: grid; grid-template-columns: 1fr 104mm; height: 100%; }
+.disegno { position: relative; border-right: 0.35mm solid var(--ink); }
+.disegno .testata { position: absolute; top: 4mm; left: 5mm; right: 5mm; display: flex; justify-content: space-between; align-items: baseline; }
+.disegno .testata .titolo { font-size: 6.4pt; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+.disegno img.pianta { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); }
+.scala-grafica { position: absolute; left: 6mm; bottom: 5mm; display: flex; align-items: flex-end; gap: 2.5mm; }
+.scala-grafica .barra { display: flex; height: 1.6mm; border: 0.2mm solid var(--ink); }
+.scala-grafica .barra i { display: block; height: 100%; }
+.scala-grafica .barra i:nth-child(odd) { background: var(--ink); }
+.scala-grafica .tacche { display: flex; justify-content: space-between; font-size: 5pt; margin-top: 0.6mm; }
+.nord { position: absolute; right: 6mm; top: 10mm; width: 11mm; text-align: center; font-size: 6pt; font-weight: 600; }
+.colonna { display: flex; flex-direction: column; min-height: 0; }
+.colonna > .blocco { padding: 3.6mm 4.5mm; border-bottom: 0.2mm solid var(--line); }
+.colonna > .blocco.cresce { flex: 1; min-height: 0; overflow: hidden; }
+.marchio { display: flex; align-items: center; justify-content: space-between; gap: 4mm; min-height: 17mm; }
+.marchio img { max-height: 12mm; max-width: 50mm; object-fit: contain; }
+.marchio .azienda { text-align: right; font-size: 5.8pt; color: var(--muted); line-height: 1.45; }
+.marchio .wordmark { font-size: 12pt; font-weight: 700; letter-spacing: -0.01em; color: var(--accent); }
+.progetto .cliente { margin-top: 1.4mm; color: var(--muted); font-size: 7.4pt; }
+.progetto .chips { display: flex; gap: 1.5mm; margin-top: 2.4mm; flex-wrap: wrap; }
+.chip { border: 0.2mm solid var(--ink); border-radius: 0.6mm; padding: 0.5mm 1.6mm; font-size: 5.8pt; letter-spacing: 0.08em; text-transform: uppercase; }
+.chip.pieno { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+.legenda { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 3mm; }
+.legenda div { display: flex; align-items: center; gap: 2mm; font-size: 6.4pt; }
+.legenda svg { width: 9mm; height: 5.2mm; flex: none; overflow: visible; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 5.4pt; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--muted);
+     padding: 0 1.2mm 1mm 0; border-bottom: 0.2mm solid var(--line); }
+td { padding: 0.9mm 1.2mm 0.9mm 0; border-bottom: 0.1mm solid var(--line); vertical-align: top; font-size: 6.6pt; }
+td.r, th.r { text-align: right; padding-right: 0; }
+td .sw { display: inline-block; width: 2.2mm; height: 2.2mm; border-radius: 0.4mm; margin-right: 1.4mm; vertical-align: -0.2mm; }
+tr:last-child td { border-bottom: 0; }
+
+.dati { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm 3mm; }
+.dati .v { font-size: 10pt; font-weight: 600; margin-top: 0.4mm; }
+.dati .v small { font-size: 6pt; font-weight: 400; color: var(--muted); margin-left: 0.4mm; }
+.controlli li { list-style: none; display: grid; grid-template-columns: 5mm 1fr; gap: 1mm; margin-bottom: 0.8mm; font-size: 6.4pt; }
+.controlli .tag { font-weight: 700; color: #d62c1f; }
+.controlli .ok { color: var(--muted); }
+.note-disegno { position: absolute; right: 6mm; bottom: 5mm; width: 150mm; }
+.note-disegno h2 { margin-bottom: 1.2mm; }
+.note li { margin: 0 0 0.6mm 3mm; font-size: 6pt; color: var(--muted); }
+
+/* title block: ISO-like grid of cells */
+.cartiglio { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 0.35mm solid var(--ink); }
+.cartiglio > div { padding: 1.3mm 1.8mm 1.5mm; border-right: 0.15mm solid var(--line); border-bottom: 0.15mm solid var(--line); min-height: 9mm; }
+.cartiglio > div:nth-child(6n) { border-right: 0; }
+.cartiglio .s2 { grid-column: span 2; } .cartiglio .s3 { grid-column: span 3; } .cartiglio .s4 { grid-column: span 4; } .cartiglio .s6 { grid-column: span 6; }
+.cartiglio .v { margin-top: 0.4mm; }
+.cartiglio .grande { font-size: 11pt; font-weight: 700; }
+.firma { height: 7mm; border-bottom: 0.15mm solid var(--ink); }
+.rev td { font-size: 5.8pt; }
+
+/* scheda A4 */
+.scheda { display: grid; grid-template-rows: auto auto 1fr auto; height: 100%; }
+.scheda .testa { display: flex; justify-content: space-between; align-items: flex-end; padding: 5mm 6mm 4mm; border-bottom: 0.35mm solid var(--ink); }
+.scheda .hero { height: 92mm; background: var(--panel) center / cover no-repeat; border-bottom: 0.2mm solid var(--line); position: relative; }
+.scheda .hero .didascalia { position: absolute; left: 5mm; bottom: 3.5mm; background: var(--bg); padding: 1mm 2mm; }
+.scheda .corpo { display: grid; grid-template-columns: 1fr 62mm; min-height: 0; }
+.scheda .corpo .disegno { border-right: 0.2mm solid var(--line); }
+.scheda .lato > .blocco { padding: 3.4mm 4mm; border-bottom: 0.2mm solid var(--line); }
+
+/* presentazione */
+.cover { position: relative; height: 100%; background: var(--panel) center / cover no-repeat; }
+.cover .velo { position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 34%, transparent 62%); }
+.cover .testo { position: absolute; left: 16mm; top: 16mm; bottom: 16mm; width: 130mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover h1 { font-size: 34pt; line-height: 1.02; letter-spacing: -0.02em; }
+.cover .sotto { font-size: 11pt; color: var(--muted); margin-top: 5mm; }
+.cover .riga { width: 22mm; height: 1.2mm; background: var(--accent); margin-bottom: 7mm; }
+.cover .meta { display: grid; grid-template-columns: repeat(3, auto); gap: 3mm 8mm; justify-content: start; }
+.pagina { display: grid; grid-template-rows: 14mm 1fr 9mm; height: 100%; }
+.pagina .su { display: flex; justify-content: space-between; align-items: center; padding: 0 6mm; border-bottom: 0.3mm solid var(--ink); }
+.pagina .su .titolo { font-size: 12pt; font-weight: 600; }
+.pagina .giu { display: flex; justify-content: space-between; align-items: center; padding: 0 6mm; border-top: 0.2mm solid var(--line); font-size: 5.8pt; color: var(--muted); }
+.pagina .giu img { max-height: 5mm; }
+.pagina .contenuto { min-height: 0; display: grid; grid-template-columns: 1fr 96mm; }
+.pagina .contenuto.piena { grid-template-columns: 1fr; }
+.viste { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3mm; padding: 4mm; }
+.viste figure { position: relative; background: var(--panel) center / cover no-repeat; border: 0.15mm solid var(--line); }
+.viste figcaption { position: absolute; left: 0; bottom: 0; background: var(--bg); padding: 1mm 2.2mm; font-size: 6pt; letter-spacing: 0.1em; text-transform: uppercase; }
+.confronto { padding: 8mm 10mm; }
+.confronto td, .confronto th { font-size: 8pt; padding: 2mm 3mm 2mm 0; }
+.confronto th { font-size: 6pt; }
+.confronto .migliore { color: var(--accent); font-weight: 700; }
+.scheda .testa { gap: 6mm; }
+.scheda .testa .marchio, .fl-testa .marchio { flex: none; min-height: 0; }
+.scheda .testa .azienda, .fl-testa .azienda { display: none; }  /* A4 header too narrow for logo + address */
+.scheda .testa .marchio img, .fl-testa .marchio img { width: 46mm; height: 11mm; object-position: right center; }  /* SVG logos have no intrinsic width in a shrink-to-fit box */
+
+/* flussi: before / after of product, material and people flows */
+.flussi { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+.fl-testa { display: flex; justify-content: space-between; align-items: flex-end; padding: 5mm 6mm 4mm; border-bottom: 0.35mm solid var(--ink); }
+.fl-piante { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+.fl-piante.una { grid-template-columns: 1fr; }
+.fl-piante .disegno:last-child { border-right: 0; }
+.fl-piante .disegno img.pianta { top: 54%; }
+.fase { display: inline-block; padding: 0.6mm 2.2mm; margin-right: 2.5mm; border-radius: 0.6mm; color: #fff; font-size: 6.4pt; letter-spacing: 0.14em; background: var(--ink); }
+.fase.prima { background: #c8321e; } .fase.dopo { background: #14a050; }
+.fl-sotto { display: grid; grid-template-columns: 118mm 1fr 92mm; border-top: 0.35mm solid var(--ink); }
+.fl-sotto > div { padding: 3.6mm 4.5mm; border-right: 0.2mm solid var(--line); }
+.fl-sotto > div:last-child { border-right: 0; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; align-content: start; }
+.kpi { border-left: 0.8mm solid var(--line); padding: 0.6mm 0 0.6mm 2.6mm; }
+.kpi .n { font-size: 17pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-top: 0.6mm; }
+.kpi .n small { font-size: 7pt; font-weight: 500; margin-left: 0.8mm; color: var(--muted); }
+.kpi .s { font-size: 5.8pt; color: var(--muted); }
+.kpi.meglio { border-left-color: #14a050; } .kpi.meglio .n, td.meglio { color: #14a050; font-weight: 700; }
+.kpi.peggio { border-left-color: #c8321e; } .kpi.peggio .n, td.peggio { color: #c8321e; font-weight: 700; }
+.fl-leg { grid-template-columns: 1fr 1fr; }
+.fl-leg svg { width: 11mm; }

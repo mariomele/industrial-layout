@@ -1,0 +1,280 @@
+{
+  "progetto": "Esempio - linea di confezionamento",
+  "cliente": "Cliente di prova",
+  "livello": "avanzato",
+  "colore": "#00498a",
+  "spazio": {
+    "pianta": [[0, 0], [24000, 0], [24000, 12000], [0, 12000]],
+    "altezza": 6000,
+    "pilastri": [
+      {
+        "id": "P1",
+        "xy": [8000, 6000],
+        "dim": [400, 400]
+      },
+      {
+        "id": "P2",
+        "xy": [16000, 6000],
+        "dim": [400, 400]
+      }
+    ],
+    "porte": [
+      {
+        "id": "Portone",
+        "xy": [20000, 0],
+        "larghezza": 4000,
+        "altezza": 4500
+      }
+    ],
+    "zone": [
+      {
+        "id": "Corsia carrelli",
+        "tipo": "corsia",
+        "linea": [[20000, 0], [20000, 12000]],
+        "larghezza": 3000
+      },
+      {
+        "id": "Quadro elettrico",
+        "tipo": "vietata",
+        "poligono": [[0, 10500], [1500, 10500], [1500, 12000], [0, 12000]]
+      }
+    ],
+    "travi": [
+      {
+        "id": "Carroponte",
+        "poligono": [[0, 2000], [18000, 2000], [18000, 2600], [0, 2600]],
+        "quota": 4200
+      }
+    ],
+    "utenze": [
+      {
+        "id": "Aria 6 bar",
+        "tipo": "aria",
+        "xy": [0, 4000],
+        "z": 2500
+      },
+      {
+        "id": "Quadro 400V",
+        "tipo": "elettrico",
+        "xy": [750, 10500],
+        "z": 1000
+      }
+    ],
+    "punti": [
+      {
+        "id": "Magazzino imballi",
+        "xy": [23000, 10500]
+      },
+      {
+        "id": "Ufficio qualità",
+        "xy": [2500, 1200]
+      }
+    ]
+  },
+  "macchine": [
+    {
+      "id": "M1",
+      "nome": "Riempitrice",
+      "stato": "nuova",
+      "dim": [3200, 1800, 2400],
+      "rispetto": [1000, 800, 600, 600],
+      "attacchi": [
+        {
+          "id": "in",
+          "xyz": [-1600, 0, 900]
+        },
+        {
+          "id": "out",
+          "xyz": [1600, 0, 900]
+        },
+        {
+          "id": "aria",
+          "xyz": [-1600, 700, 2000]
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "nome": "Tappatrice",
+      "stato": "nuova",
+      "dim": [2000, 1500, 2200],
+      "rispetto": [1000, 800, 0, 0],
+      "attacchi": [
+        {
+          "id": "in",
+          "xyz": [-1000, 0, 900]
+        },
+        {
+          "id": "out",
+          "xyz": [1000, 0, 900]
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "nome": "Etichettatrice",
+      "stato": "nuova",
+      "dim": [2500, 1400, 1900],
+      "rispetto": [1000, 800, 0, 600],
+      "moduli": [[1500, 1400, 1900], [1000, 1400, 1600]],
+      "attacchi": [
+        {
+          "id": "in",
+          "xyz": [-1250, 0, 900]
+        },
+        {
+          "id": "out",
+          "xyz": [1250, 0, 900]
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "nome": "Fardellatrice esistente",
+      "stato": "esistente",
+      "dim": [4000, 2200, 2600],
+      "pos": [14000, 9000, 0],
+      "rispetto": [800, 600, 0, 0],
+      "attacchi": [
+        {
+          "id": "in",
+          "xyz": [-2000, 0, 900]
+        }
+      ]
+    }
+  ],
+  "collegamenti": [
+    {
+      "da": "M1.out",
+      "a": "M2.in",
+      "tipo": "diretto"
+    },
+    {
+      "da": "M2.out",
+      "a": "M3.in",
+      "tipo": "nastro"
+    },
+    {
+      "da": "M3.out",
+      "a": "E1.in",
+      "tipo": "nastro"
+    },
+    {
+      "da": "Aria 6 bar",
+      "a": "M1.aria",
+      "tipo": "tubo"
+    }
+  ],
+  "varianti": {
+    "A": {
+      "M1": [4000, 6000, 0],
+      "M2": [6600, 6000, 0],
+      "M3": [10500, 6000, 0]
+    },
+    "B": {
+      "M1": [4000, 9000, 0],
+      "M2": [6600, 9000, 0],
+      "M3": [9850, 9000, 0]
+    }
+  },
+  "variante": "A",
+  "regole": {
+    "corsia_min": 1000,
+    "margine_altezza": 200,
+    "margine_porta": 100,
+    "tolleranza": 20
+  },
+  "impaginazione": {
+    "logo": "logo.svg",
+    "azienda": {
+      "nome": "Officine Esempio",
+      "indirizzo": "Via dell'Industria 1, Bologna",
+      "contatti": "info@esempio.it · +39 051 000000"
+    },
+    "offerta": "OFF-2026-118",
+    "disegno": "LAY-118-01",
+    "luogo": "Stabilimento di Imola",
+    "redatto": "M. Mele",
+    "verificato": "—",
+    "nord": 0,
+    "revisioni": [
+      {
+        "rev": "A",
+        "data": "04/12/2026",
+        "descrizione": "Prima emissione per offerta"
+      }
+    ],
+    "note": [
+      "Altezza utile sotto catena 6,0 m; carroponte a 4,2 m sotto trave."
+    ]
+  },
+  "stile": "bianco",
+  "flussi": [
+    {
+      "id": "Linea",
+      "tipo": "prodotto",
+      "percorso": [
+        "M1.in",
+        "M1.out",
+        "M2.in",
+        "M2.out",
+        "M3.in",
+        "M3.out",
+        "E1.in"
+      ]
+    },
+    {
+      "id": "Preforme a M1",
+      "tipo": "materiale",
+      "percorso": [
+        "Portone",
+        "M1",
+        "Portone"
+      ],
+      "viaggi": 10
+    },
+    {
+      "id": "Tappi a M2",
+      "tipo": "materiale",
+      "percorso": [
+        "Magazzino imballi",
+        "M2",
+        "Magazzino imballi"
+      ],
+      "viaggi": 6
+    },
+    {
+      "id": "Etichette a M3",
+      "tipo": "materiale",
+      "percorso": [
+        "Magazzino imballi",
+        "M3",
+        "Magazzino imballi"
+      ],
+      "viaggi": 4
+    },
+    {
+      "id": "Operatore di linea",
+      "tipo": "personale",
+      "percorso": [
+        "M1",
+        "M2",
+        "M3",
+        "E1",
+        "M1"
+      ],
+      "viaggi": 24
+    },
+    {
+      "id": "Controllo qualità",
+      "tipo": "personale",
+      "percorso": [
+        "Ufficio qualità",
+        "M3",
+        "E1",
+        "Ufficio qualità"
+      ],
+      "viaggi": 8
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industrial Layout</title>
+<meta name="description" content="Layout di macchine industriali per il preventivo, con CAD veri (FreeCAD e Blender): pianta in scala, 3D, controlli, varianti, flussi e fogli impaginati.">
+<meta name="author" content="Mario Mele">
+<link rel="canonical" href="https://mariomele.github.io/industrial-layout/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#090B10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Industrial Layout: mostra al cliente dove va la macchina">
+<meta property="og:description" content="Foto, misure, pianta o scansione e i modelli delle macchine: un layout 2D e 3D controllato, con CAD veri, pronto per il preventivo.">
+<meta property="og:url" content="https://mariomele.github.io/industrial-layout/">
+<meta property="og:image" content="https://mariomele.github.io/industrial-layout/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Dark-only, like the Blender Product Video page */
+:root{--bg:#090B10;--bg2:#0D1017;--panel:#121621;--line:#232A38;--text:#EEF2F8;--soft:#C2CAD6;--muted:#8D97A8;--accent:#3D8BFF;--green:#14A050;--orange:#EB8C00;--violet:#8246CD;--r:16px;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(9,11,16,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:62px}
+nav b{display:flex;align-items:center;gap:10px;font-weight:600;margin-right:auto}
+nav b img{width:28px}
+nav a{color:var(--soft);font-size:14px}
+nav a.cta{background:var(--accent);color:#030B1C;padding:7px 14px;border-radius:999px;font-weight:600}
+header{padding:86px 0 40px;text-align:center}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.035em;margin:18px auto 18px;max-width:900px;font-weight:700}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:19px;color:var(--soft);max-width:760px;margin:0 auto}
+.hero{margin:48px auto 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 120px rgba(61,139,255,.12)}
+section{padding:90px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.025em;line-height:1.1;margin:10px 0 14px;font-weight:700}
+.sub{color:var(--soft);max-width:760px;margin:0 0 38px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card h3{margin:6px 0 8px;font-size:20px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.num{font:600 13px var(--mono);color:var(--accent)}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+figcaption{padding:12px 16px;font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:30px 0}
+.kpi{border-left:3px solid var(--green);padding:4px 0 4px 16px}
+.kpi b{display:block;font-size:30px;letter-spacing:-.02em}
+.kpi span{color:var(--muted);font-size:14px}
+.tag{display:inline-flex;gap:8px;align-items:center;font:500 13px var(--mono);color:var(--soft);margin-right:18px}
+.tag i{width:26px;height:7px;border-radius:9px;display:inline-block}
+ul.chk{list-style:none;padding:0;margin:0;columns:2;gap:40px}
+ul.chk li{padding:9px 0 9px 28px;border-bottom:1px solid var(--line);position:relative;color:var(--soft);break-inside:avoid}
+ul.chk li:before{content:"";position:absolute;left:2px;top:17px;width:10px;height:10px;border-radius:3px;background:var(--accent)}
+pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:auto;font:14px/1.6 var(--mono);color:var(--soft)}
+.steps{counter-reset:s}
+.steps .card{position:relative}
+footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:860px){.g3,.g4,.g2,.kpis{grid-template-columns:1fr 1fr}ul.chk{columns:1}nav a:not(.cta){display:none}}
+@media(max-width:560px){.g3,.g4,.g2,.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><img src="assets/logo.svg" alt="">Industrial Layout</b>
+<a href="#livelli">Livelli</a><a href="#controlli">Controlli</a><a href="#flussi">Flussi</a><a href="#fogli">Fogli</a>
+<a class="cta" href="https://github.com/mariomele/industrial-layout">GitHub</a></div></nav>
+
+<header class="wrap">
+  <div class="eyebrow">Skill per Claude Code · FreeCAD · Blender</div>
+  <h1>Mostra al cliente <em>dove va la macchina</em></h1>
+  <p class="lead">Foto e misure prese in sito, la pianta del capannone o una scansione col telefono, e i modelli delle macchine. Ne esce un layout controllato in 2D e 3D, fatto con CAD veri, pronto da allegare al preventivo. Senza conoscere il CAD.</p>
+  <div class="hero"><img src="assets/examples/tavola.jpg" alt="Tavola A3 di layout: pianta in scala, legenda, tabella macchine, controlli e cartiglio" fetchpriority="high"></div>
+</header>
+
+<section id="livelli"><div class="wrap">
+  <div class="eyebrow">Tre livelli</div>
+  <h2>Dalla fila di macchine al capannone in 3D</h2>
+  <p class="sub">Si parte dal materiale che c'è. Più se ne ha, più il layout è vicino al vero.</p>
+  <div class="grid g3">
+    <div class="card"><span class="num">01 · BASE</span><h3>Le macchine in fila</h3><p>Solo le tue macchine, con l'ordine e l'orientamento da provare. Ingombro totale della linea e collegamenti, senza il locale.</p></div>
+    <div class="card"><span class="num">02 · INTERMEDIO</span><h3>Pianta 2D nel locale</h3><p>Il capannone del cliente in scala, con le macchine che ha già, pilastri, porte, corsie dei carrelli, utenze e spazi di servizio. DXF a layer per il suo ufficio tecnico.</p></div>
+    <div class="card"><span class="num">03 · AVANZATO</span><h3>Tutto in 3D</h3><p>Modelli veri, scansione del capannone (Polycam, LiDAR, laser scanner), travi e carroponte, interferenze 3D in FreeCAD, render e GLB in Blender.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <figure><img src="assets/examples/3d_vista_34_a.jpg" alt="Vista 3D del layout" loading="lazy"><figcaption>Vista d'insieme</figcaption></figure>
+    <figure><img src="assets/examples/3d_occhio.jpg" alt="Vista ad altezza d'uomo" loading="lazy"><figcaption>Ad altezza d'uomo, come la vedrà il cliente</figcaption></figure>
+    <figure><img src="assets/examples/3d_blueprint.jpg" alt="Vista 3D in stile blueprint" loading="lazy"><figcaption>Stesso layout, stile blueprint</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="controlli"><div class="wrap">
+  <div class="eyebrow">Controlli</div>
+  <h2>Prima di mandarlo, è già verificato</h2>
+  <p class="sub">Un unico file <code>layout.json</code> tiene tutto: pianta, CAD, render e fogli si rigenerano da lì. A ogni modifica girano i controlli, e la pianta numera i problemi in rosso.</p>
+  <ul class="chk">
+    <li>Macchine sovrapposte o fuori dal locale</li><li>Spazi di servizio per operatore e manutenzione</li>
+    <li>Pilastri, zone da lasciare libere, corsie dei carrelli</li><li>Altezza utile, travi e carroponte</li>
+    <li>Passaggio dal portone, anche smontata in moduli</li><li>Collegamenti: accoppiate dirette, nastri, tubi e cavi</li>
+    <li>Interferenze 3D fra i solidi veri, in FreeCAD</li><li>Varianti a confronto, col valore migliore in evidenza</li>
+  </ul>
+</div></section>
+
+<section id="flussi"><div class="wrap">
+  <div class="eyebrow">Facoltativo · Ottimizzazione dei flussi</div>
+  <h2>Meno strada, meno incroci</h2>
+  <p class="sub">I percorsi di prodotto, materiale e personale, calcolati attorno a macchine, pilastri e nastri. Metri e minuti per turno, incroci fra carrelli e persone, e un foglio prima/dopo da mostrare al cliente.</p>
+  <p><span class="tag"><i style="background:var(--green)"></i>Prodotto</span><span class="tag"><i style="background:var(--orange)"></i>Materiale</span><span class="tag"><i style="background:var(--violet)"></i>Personale</span></p>
+  <div class="grid g2" style="margin-top:22px">
+    <figure><img src="assets/examples/flussi_prima.jpg" alt="Flussi nella disposizione di partenza" loading="lazy"><figcaption>Prima</figcaption></figure>
+    <figure><img src="assets/examples/flussi_dopo.jpg" alt="Flussi nella disposizione proposta" loading="lazy"><figcaption>Dopo</figcaption></figure>
+  </div>
+  <figure style="margin-top:18px"><img src="assets/examples/flussi.jpg" alt="Foglio A3 prima/dopo con numeri chiave e tabella per flusso" loading="lazy"><figcaption>Foglio A3 prima/dopo: numeri chiave in verde se migliorano, in rosso se peggiorano</figcaption></figure>
+</div></section>
+
+<section id="fogli"><div class="wrap">
+  <div class="eyebrow">Fogli e stili</div>
+  <h2>Curati nei dettagli, pronti per il cliente</h2>
+  <p class="sub">Tavola A3 in scala vera, scheda A4 da mandare via mail, presentazione a più pagine, foglio flussi. Logo, legenda automatica, tabella macchine, dati, cartiglio con revisioni e firma di approvazione del cliente.</p>
+  <div class="grid g2">
+    <figure><img src="assets/examples/tavola_blueprint.jpg" alt="Tavola A3 in stile blueprint" loading="lazy"><figcaption>Tavola A3, stile blueprint</figcaption></figure>
+    <figure><img src="assets/examples/presentazione.jpg" alt="Copertina della presentazione" loading="lazy"><figcaption>Presentazione: copertina con il render</figcaption></figure>
+  </div>
+  <div class="grid g4" style="margin-top:18px">
+    <figure><img src="assets/examples/stile_bianco.jpg" alt="" loading="lazy"><figcaption>Bianco · stampa</figcaption></figure>
+    <figure><img src="assets/examples/stile_nero.jpg" alt="" loading="lazy"><figcaption>Nero · schermo</figcaption></figure>
+    <figure><img src="assets/examples/stile_panna.jpg" alt="" loading="lazy"><figcaption>Panna · presentazioni</figcaption></figure>
+    <figure><img src="assets/examples/stile_blueprint.jpg" alt="" loading="lazy"><figcaption>Blueprint · effetto tecnico</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="installazione"><div class="wrap">
+  <div class="eyebrow">Installazione</div>
+  <h2>Tre righe, poi parli con Claude</h2>
+<pre>git clone https://github.com/mariomele/industrial-layout.git
+cp -R industrial-layout/industrial-layout ~/.claude/skills/
+bash ~/.claude/skills/industrial-layout/scripts/check_deps.sh</pre>
+  <p class="sub" style="margin-top:20px">Serve <a href="https://docs.astral.sh/uv/">uv</a> e Google Chrome. FreeCAD per i livelli intermedio e avanzato; Blender e <a href="https://mariomele.github.io/blender-product-video/">Blender Product Video</a> per il 3D. Facoltativi: <a href="https://github.com/neka-nat/freecad-mcp">freecad-mcp</a> e l'MCP di Blender per lavorare dentro il CAD aperto, LibreDWG per i DWG.<br>Poi in Claude Code: <i>«Il cliente vuole vedere come entra la riempitrice nel suo capannone: ecco foto, misure e lo STEP.»</i></p>
+</div></section>
+
+<footer><div class="wrap">Ideata da <b>Mario Mele</b> · Licenza MIT · <a href="https://github.com/mariomele/industrial-layout">GitHub</a> · Skill gemella: <a href="https://mariomele.github.io/blender-product-video/">Blender Product Video</a></div></footer>
+</body>
+</html>
