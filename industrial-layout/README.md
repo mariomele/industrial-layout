@@ -1,20 +1,22 @@
 # Industrial Layout
 
-Una skill per Claude Code che fa i layout di macchine industriali per un preventivo: mostra al cliente dove va la macchina nel suo capannone, come si collega a quelle che ha già e quale disposizione conviene. Lavora con CAD veri, FreeCAD e Blender, dal vivo tramite i loro MCP o da riga di comando.
+A Claude Code skill that makes industrial machine layouts for a quote: it shows the customer where the machine goes in their building, how it connects to the machines they already have, and which arrangement is best. It works with real CAD, FreeCAD and Blender, live through their MCPs or from the command line.
 
-## Cosa fa
-- **Parte dal materiale che c'è:** foto e misure prese in sito, DWG/DXF/PDF del capannone, scansioni 3D del locale (Polycam, LiDAR, laser scanner), schede e modelli delle macchine (STEP, IGES, FreeCAD, GLB, OBJ…).
-- **Tre livelli:** *base*, solo le macchine in fila con l'ordine da provare; *intermedio*, pianta 2D quotata nel locale del cliente con macchine esistenti, pilastri, porte, corsie e utenze; *avanzato*, tutto in 3D con modelli veri, scansione, render e GLB.
-- **Controlla il layout:** sovrapposizioni, spazi di servizio, corsie dei carrelli, altezze sotto travi e carroponte, passaggio dai portoni, collegamenti fra macchine e interferenze 3D fra i solidi.
-- **Confronta varianti** e dice quale conviene.
-- **Impagina** tavole A3, schede A4 e presentazioni con logo, legenda, cartiglio, revisioni e firma del cliente, in quattro stili: bianco, nero, panna, blueprint.
-- **Flussi (facoltativo):** percorsi di prodotto, materiale e personale, metri e minuti per turno, incroci carrelli/persone, foglio prima/dopo.
-- **Consegna** PDF, DXF a layer, STEP, GLB e render.
+Italian docs: `it/`.
 
-Un solo file, `layout.json`, tiene tutto: pianta, CAD, render e fogli si rigenerano da lì. Uno spostamento fatto a mano in FreeCAD si riporta nel file con un comando.
+## What it does
+- **Starts from the material at hand:** site photos and measurements, building DWG/DXF/PDF, 3D scans of the room (Polycam, LiDAR, laser scanner), machine data sheets and models (STEP, IGES, FreeCAD, GLB, OBJ…).
+- **Three levels:** *base*, only the machines in a row with the order to try; *intermedio* (intermediate), a dimensioned 2D floor plan in the customer's room with existing machines, columns, doors, aisles and utilities; *avanzato* (advanced), everything in 3D with real models, scan, renders and GLB.
+- **Checks the layout:** overlaps, service clearances, forklift aisles, heights under beams and overhead cranes, passage through gates, links between machines and 3D interferences between solids.
+- **Compares variants** and says which one is best.
+- **Lays out** A3 sheets, A4 data sheets and presentations with logo, legend, title block, revisions and customer signature, in four styles: `bianco` (white), `nero` (black), `panna` (cream), `blueprint`.
+- **Flows (optional):** product, material and people routes, meters and minutes per shift, forklift/people crossings, before/after sheet.
+- **Delivers** PDF, layered DXF, STEP, GLB and renders.
 
-## Requisiti
-uv, Chrome; FreeCAD per i livelli intermedio e avanzato; Blender e la skill `blender-product-video` per il 3D. `bash scripts/check_deps.sh` dice cosa manca.
+A single file, `layout.json`, holds everything: floor plan, CAD, renders and sheets are regenerated from it. A move done by hand in FreeCAD goes back into the file with one command.
 
-## Esempio
-`examples/esempio/layout.json`: linea di confezionamento in un capannone di 24 × 12 m, con due varianti e i flussi.
+## Requirements
+uv, Chrome; FreeCAD for the intermediate and advanced levels; Blender and the `blender-product-video` skill for 3D. `bash scripts/check_deps.sh` tells you what is missing.
+
+## Example
+`examples/esempio/layout.json`: a packaging line in a 24 × 12 m building, with two variants and flows.

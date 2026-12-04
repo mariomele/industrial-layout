@@ -1,32 +1,32 @@
-# Rilievo: cosa chiedere e come leggerlo
+# Site survey: what to ask and how to read it
 
-Leggila al brief e alla fase 1, quando arriva il materiale del locale.
+Read this at the brief and in phase 1, when the material about the building arrives.
 
-## Cosa chiedere al commerciale o al cliente
-| Serve | Meglio | Va bene | Note |
+## What to ask the salesperson or client
+| Need | Best | Acceptable | Notes |
 |---|---|---|---|
-| Perimetro e quote | DWG/DXF del capannone | PDF quotato, schizzo quotato, foto del cartello di sicurezza con la pianta | lo schizzo va bene se le quote sono scritte; mai scalare da una foto |
-| Altezze | quota sotto catena, sotto trave, sotto carroponte | foto con un metro o un'asta | una per campata se cambiano |
-| Pilastri | interasse e sezione | foto con un riferimento | di solito su una maglia regolare: chiedi la maglia |
-| Porte e portoni | larghezza × altezza netta, posizione | foto | serve per il controllo di passaggio |
-| Macchine esistenti | ingombro, posizione rispetto a muri o pilastri, attacchi (quota di ingresso/uscita prodotto) | foto frontale e laterale con una misura | quelle da collegare sono le più importanti |
-| Corsie e zone libere | corsie carrelli, uscite di sicurezza, quadri, estintori | foto della segnaletica a terra | |
-| Utenze | dove arrivano aria, elettrico, acqua, scarichi, con la quota | foto | |
-| Scansione | GLB da Polycam LiDAR (modo Space) o nuvola da laser scanner | video lento del locale | vedi sotto |
+| Perimeter and dimensions | DWG/DXF of the building | dimensioned PDF, dimensioned sketch, photo of the safety sign with the plan | a sketch is fine if the dimensions are written; never scale from a photo |
+| Heights | height under truss, under beam, under overhead crane | photo with a tape measure or a rod | one per bay if they change |
+| Pillars | spacing and section | photo with a reference | usually on a regular grid: ask for the grid |
+| Doors and gates | clear width × height, position | photo | needed for the passage check |
+| Existing machines | footprint, position relative to walls or pillars, connection points (product inlet/outlet height) | front and side photo with a measurement | the ones to be connected matter most |
+| Aisles and free zones | forklift aisles, emergency exits, electrical panels, extinguishers | photo of the floor markings | |
+| Utilities | where air, power, water and drains arrive, with height | photo | |
+| Scan | GLB from Polycam LiDAR (Space mode) or a laser-scanner point cloud | slow video of the building | see below |
 
-Foto utili: dagli angoli verso il centro, ogni parete, il punto dove andrà la macchina, il percorso d'ingresso (portone, corridoi, rampe). Una misura nota in ogni foto.
+Useful photos: from the corners towards the centre, every wall, the spot where the machine will go, the way in (gate, corridors, ramps). One known measurement in every photo.
 
-## Leggere i disegni
-- **DWG**: `dwg2dxf` (LibreDWG) lo converte; `pianta.py` lo fa da solo se `spazio.sfondo` è un `.dwg`. Controlla l'unità: un capannone di 24 m che misura 24 unità è in metri (`sfondo_scala: 1000`), 2400 unità in cm (`10`).
-- **DXF**: apri i layer con ezdxf per trovare muri e pilastri e ricavare `pianta` e `pilastri`; lo sfondo resta disegnato sotto come controllo.
-- **PDF**: se è vettoriale, `pdftocairo -svg` e leggi le linee; se è una scansione, prendi le quote scritte e ridisegna.
-- **Schizzo o foto quotata**: trascrivi le quote nel JSON e scrivile nella risposta all'utente, così le controlla.
+## Reading the drawings
+- **DWG**: `dwg2dxf` (LibreDWG) converts it; `pianta.py` does it by itself if `spazio.sfondo` is a `.dwg`. Check the unit: a 24 m building that measures 24 units is in metres (`sfondo_scala: 1000`), 2400 units means cm (`10`).
+- **DXF**: open the layers with ezdxf to find walls and pillars and derive `pianta` (plan) and `pilastri` (pillars); the background stays drawn underneath as a check.
+- **PDF**: if it is vector, run `pdftocairo -svg` and read the lines; if it is a scan, take the written dimensions and redraw.
+- **Sketch or dimensioned photo**: copy the dimensions into the JSON and write them in your reply to the user, so they can check them.
 
-## Scansioni del locale
-Come fare la scansione (app, luce, oggetto di misura nota) è già in `~/.claude/skills/blender-product-video/references/scansioni-ambienti.md`, sezione "Cosa chiedere". Qui cambia l'uso: la scansione serve a vedere il locale com'è e a controllare il rilievo, non a quotare.
+## Building scans
+How to make the scan (app, light, object of known size) is already in `~/.claude/skills/blender-product-video/references/scansioni-ambienti.md`, section "Cosa chiedere". What changes here is the use: the scan shows the building as it is and checks the survey; it is not for taking dimensions.
 
-1. Salva in `source/scan/`. Gaussian splat (`.spz`, `.ply` di splat) non vanno: chiedi la mesh.
-2. `scan_prep.py` (comando in SKILL.md, fase 1). Cosa fa: unisce le mesh; mette in bolla con la normale media delle facce rivolte in su; squadra le pareti agli assi con la media circolare di 4θ delle normali verticali (le pareti sono a 90°, quindi il risultato può uscire ruotato di 90°: se X e Y sono scambiate, ruota la posa del layout, non la scansione); mette il pavimento a z = 0 sulla fascia di 2 cm con più superficie orizzontale; porta l'origine all'angolo (1° percentile, così i punti volanti fuori dai muri non contano); toglie il soffitto sopra `--soffitto`; taglia a `--taglio` mm e scrive i segmenti della sezione.
-3. Controlla la riga `SCAN_PREP`: dimensioni contro le misure del rilievo. Se in modalità Photo di Polycam la scala è sbagliata, rifallo con `--scala` (misura vera / misura della scansione).
-4. Nel JSON: `spazio.scan` e `spazio.sezione_scan`. La pianta disegna la sezione in grigio sotto il layout: muri e pilastri del rilievo devono cadere sopra. Se non ci cadono, il rilievo o la scansione hanno un errore: dillo all'utente.
-5. Con laser scanner (E57, nuvola di punti) serve prima una mesh: CloudCompare o il software dello scanner, esportazione PLY o OBJ.
+1. Save it in `source/scan/`. Gaussian splats (`.spz`, splat `.ply`) do not work: ask for the mesh.
+2. `scan_prep.py` (command in SKILL.md, phase 1). What it does: merges the meshes; levels them using the average normal of the upward-facing faces; squares the walls to the axes with the circular mean of 4θ of the vertical normals (walls are at 90°, so the result can come out rotated by 90°: if X and Y are swapped, rotate the layout pose, not the scan); puts the floor at z = 0 on the 2 cm band with the most horizontal surface; moves the origin to the corner (1st percentile, so stray points outside the walls do not count); removes the ceiling above `--soffitto`; cuts at `--taglio` mm and writes the section segments.
+3. Check the `SCAN_PREP` line: dimensions against the survey measurements. If the scale is wrong in Polycam's Photo mode, redo it with `--scala` (true measurement / scan measurement).
+4. In the JSON: `spazio.scan` and `spazio.sezione_scan`. The plan draws the section in grey under the layout: the walls and pillars of the survey must fall on top of it. If they do not, the survey or the scan has an error: tell the user.
+5. With a laser scanner (E57, point cloud) you need a mesh first: CloudCompare or the scanner's software, exported as PLY or OBJ.

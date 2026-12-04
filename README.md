@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://mariomele.github.io/industrial-layout/"><b>Project page</b></a> ·
-  <a href="industrial-layout/README.md">Full docs (IT)</a> ·
+  <a href="industrial-layout/SKILL.md">Docs (EN)</a> · <a href="industrial-layout/it/GUIDA.md">Documentazione (IT)</a> ·
   Companion skill: <a href="https://mariomele.github.io/blender-product-video/">Blender Product Video</a>
 </p>
 
@@ -62,14 +62,37 @@ A3 technical sheet, A4 one-pager for email, multi-page presentation, flow sheet.
 | ![](docs/assets/examples/stile_bianco.jpg) | ![](docs/assets/examples/stile_nero.jpg) | ![](docs/assets/examples/stile_panna.jpg) | ![](docs/assets/examples/stile_blueprint.jpg) |
 
 ## Install · Installazione
+
+### 1. Dependencies · Dipendenze
+Tested on macOS (Apple Silicon). *Provata su macOS (Apple Silicon).*
+
+| What · Cosa | Needed for · Serve per | Install · Installazione |
+|---|---|---|
+| [Claude Code](https://claude.com/claude-code) | everything · tutto | `npm install -g @anthropic-ai/claude-code` or the desktop app |
+| [uv](https://docs.astral.sh/uv/) | all scripts; it fetches the Python libraries (ezdxf, PyMuPDF, Pillow, Shapely) by itself · tutti gli script; scarica da solo le librerie Python | `brew install uv` |
+| Google Chrome (or Chromium) | PDF of the sheets · PDF dei fogli | `brew install --cask google-chrome` |
+| [FreeCAD](https://www.freecad.org) 1.x | intermediate and advanced levels, STEP/IGES, 3D clashes · livelli intermedio e avanzato, interferenze 3D | `brew install --cask freecad` |
+| [Blender](https://www.blender.org) 5.x | advanced level, renders, GLB, scans · livello avanzato, render, scansioni | `brew install --cask blender` |
+| [Blender Product Video](https://github.com/mariomele/blender-product-video) skill | real machine models in Blender (`import_model.py`), Cycles on GPU · modelli veri in Blender | `git clone https://github.com/mariomele/blender-product-video.git && cp -R blender-product-video/blender-product-video ~/.claude/skills/` |
+| LibreDWG | DWG files of the building · DWG del capannone | `brew install libredwg` |
+| Poppler (`pdftocairo`) | reading vector PDF drawings · leggere disegni PDF vettoriali | `brew install poppler` |
+
+Optional, to work live inside the CAD · *Facoltativi, per lavorare dentro il CAD aperto:*
+
+| What · Cosa | Install · Installazione |
+|---|---|
+| [freecad-mcp](https://github.com/neka-nat/freecad-mcp) | copy `addon/FreeCADMCP` into FreeCAD's `Mod` folder, then `claude mcp add freecad -- uvx freecad-mcp`; in FreeCAD: *MCP Addon → Start RPC Server* |
+| Blender MCP ([Blender Lab](https://www.blender.org/lab/mcp-server/)) | Blender 5.1+: *Preferences → Get Extensions → MCP*, then add the client as described on that page |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) plugin | `claude plugin marketplace add DietrichGebert/ponytail`, then `claude plugin install ponytail@ponytail`: keeps project scripts minimal · *script di progetto minimi* |
+
+### 2. The skill · La skill
 ```bash
 git clone https://github.com/mariomele/industrial-layout.git
 cp -R industrial-layout/industrial-layout ~/.claude/skills/
-bash ~/.claude/skills/industrial-layout/scripts/check_deps.sh
+bash ~/.claude/skills/industrial-layout/scripts/check_deps.sh   # OK / MANCA for each dependency
 ```
-Needs / Serve: [uv](https://docs.astral.sh/uv/), Google Chrome (PDF). FreeCAD for the intermediate and advanced levels, Blender and [Blender Product Video](https://github.com/mariomele/blender-product-video) for 3D. Optional: [freecad-mcp](https://github.com/neka-nat/freecad-mcp) and the Blender MCP to work live in the CAD, LibreDWG for DWG files.
 
-Then in Claude Code / Poi in Claude Code: *"Il cliente vuole vedere come entra la riempitrice nel suo capannone: ecco foto, misure e lo STEP."*
+Then in Claude Code · *Poi in Claude Code*: *"The client wants to see how the filler fits in their hall: here are photos, measurements and the STEP."* · *"Il cliente vuole vedere come entra la riempitrice nel suo capannone: ecco foto, misure e lo STEP."*
 
 ## License · Licenza
 MIT

@@ -1,39 +1,39 @@
-# layout.json: lo schema
+# layout.json: the schema
 
-Leggila prima di scrivere il primo `layout.json` di un progetto, o quando aggiungi un campo che non hai mai usato. Esempio completo e funzionante: `examples/esempio/layout.json`.
+Read this before writing the first `layout.json` of a project, or when you add a field you have never used. Complete working example: `examples/esempio/layout.json`.
 
-Unità: **millimetri** e **gradi**. Origine: un angolo del locale (di solito quello in basso a sinistra della pianta), X verso destra, Y verso l'alto, Z in su dal pavimento finito.
+Units: **millimetres** and **degrees**. Origin: a corner of the building (usually the bottom-left one in the plan), X to the right, Y up, Z up from the finished floor.
 
-## Radice
-| campo | tipo | note |
+## Root
+| field | type | notes |
 |---|---|---|
-| `progetto`, `cliente` | testo | titolo dei fogli |
-| `livello` | `base` \| `intermedio` \| `avanzato` | |
-| `colore` | `#rrggbb` | colore del brand, per le macchine nuove e gli accenti dei fogli (default `#00498a`) |
-| `stile` | `bianco` \| `nero` \| `panna` \| `blueprint` | default dei disegni; `--stile` lo cambia per un'uscita |
-| `spazio` | oggetto | il locale; assente al livello base |
-| `macchine` | lista | nuove ed esistenti |
-| `collegamenti` | lista | nastri, accoppiamenti, tubi, cavi |
-| `varianti` | `{nome: {id: [x, y, rot]}}` | pose delle macchine nuove per variante |
-| `variante` | nome | quella attiva di default |
-| `regole` | oggetto | soglie dei controlli |
-| `impaginazione` | oggetto | logo, cartiglio, note (vedi `impaginazione.md`) |
-| `flussi` | lista | facoltativo, vedi `flussi.md` |
+| `progetto`, `cliente` | text | title of the sheets (project, client) |
+| `livello` | `base` \| `intermedio` \| `avanzato` | level: basic, intermediate, advanced |
+| `colore` | `#rrggbb` | brand colour, for new machines and sheet accents (default `#00498a`) |
+| `stile` | `bianco` \| `nero` \| `panna` \| `blueprint` | default for drawings (white, black, cream, blueprint); `--stile` changes it for one output |
+| `spazio` | object | the building (space); absent at the basic level |
+| `macchine` | list | machines, new and existing |
+| `collegamenti` | list | connections: conveyors, couplings, pipes, cables |
+| `varianti` | `{nome: {id: [x, y, rot]}}` | poses of the new machines per variant |
+| `variante` | name | the one active by default |
+| `regole` | object | thresholds for the checks (rules) |
+| `impaginazione` | object | logo, title block, notes (see `impaginazione.md`) |
+| `flussi` | list | optional flows, see `flussi.md` |
 
 ## spazio
-| campo | esempio | note |
+| field | example | notes |
 |---|---|---|
-| `pianta` | `[[0,0],[24000,0],[24000,12000],[0,12000]]` | perimetro interno, filo muro; anche a L o irregolare |
-| `altezza` | `6000` | altezza utile (sotto catena, sotto sprinkler) |
-| `pilastri` | `{"id":"P1","xy":[8000,6000],"dim":[400,400],"rot":0}` | centro e sezione |
-| `porte` | `{"id":"Portone","xy":[20000,0],"larghezza":4000,"altezza":4500}` | centro sulla parete più vicina |
-| `zone` | corsia: `{"id","tipo":"corsia","linea":[[x,y],…],"larghezza":3000}` oppure `"poligono"`; `vietata` e `servizio` con `poligono` | le corsie non si occupano, le vietate nemmeno coi collegamenti |
-| `travi` | `{"id":"Carroponte","poligono":[…],"quota":4200}` | ingombro in pianta e quota sotto trave |
-| `utenze` | `{"id":"Aria 6 bar","tipo":"aria","xy":[0,4000],"z":2500}` | tipi: aria, elettrico, acqua, vapore, vuoto, gas, scarico |
-| `punti` | `{"id":"Magazzino","xy":[23000,10500]}` | luoghi nominati per i flussi |
-| `sfondo`, `sfondo_scala` | `"source/capannone.dwg"`, `1` | DXF o DWG del cliente sotto la pianta; scala per portarlo in mm (`10` se è in cm, `1000` se in m) |
-| `scan` | `"source/scan/capannone_ok.glb"` | scansione allineata da `scan_prep.py` (metri) |
-| `sezione_scan` | `"source/scan/capannone_ok_sezione.json"` | sezione in pianta della scansione |
+| `pianta` | `[[0,0],[24000,0],[24000,12000],[0,12000]]` | plan: inner perimeter, at wall face; can be L-shaped or irregular |
+| `altezza` | `6000` | clear height (under truss, under sprinklers) |
+| `pilastri` | `{"id":"P1","xy":[8000,6000],"dim":[400,400],"rot":0}` | pillars: centre and section |
+| `porte` | `{"id":"Portone","xy":[20000,0],"larghezza":4000,"altezza":4500}` | doors: centre on the nearest wall |
+| `zone` | aisle: `{"id","tipo":"corsia","linea":[[x,y],…],"larghezza":3000}` or `"poligono"`; `vietata` and `servizio` with `poligono` | `corsia` (aisle) cannot be occupied; `vietata` (forbidden) cannot be crossed even by connections; `servizio` = service |
+| `travi` | `{"id":"Carroponte","poligono":[…],"quota":4200}` | beams: plan footprint and height under the beam |
+| `utenze` | `{"id":"Aria 6 bar","tipo":"aria","xy":[0,4000],"z":2500}` | utilities; types: aria, elettrico, acqua, vapore, vuoto, gas, scarico (air, electric, water, steam, vacuum, gas, drain) |
+| `punti` | `{"id":"Magazzino","xy":[23000,10500]}` | named points for the flows |
+| `sfondo`, `sfondo_scala` | `"source/capannone.dwg"`, `1` | client's DXF or DWG under the plan (background); scale to bring it to mm (`10` if in cm, `1000` if in m) |
+| `scan` | `"source/scan/capannone_ok.glb"` | scan aligned by `scan_prep.py` (metres) |
+| `sezione_scan` | `"source/scan/capannone_ok_sezione.json"` | plan section of the scan |
 
 ## macchine
 ```json
@@ -43,13 +43,13 @@ Unità: **millimetri** e **gradi**. Origine: un angolo del locale (di solito que
  "modello": "source/modelli/m1.step", "unita_modello": "mm", "rot_modello": 0,
  "moduli": [[1500, 1400, 1900], [1000, 1400, 1600]]}
 ```
-- `id`: corto (M1, E1), usato in pianta, collegamenti e flussi. `stato`: `nuova` (default) o `esistente`.
-- `dim` = [L lungo X, P lungo Y, H]; la posa è il **centro** di L×P. Fronte, cioè il lato operatore, verso −Y locale (in pianta un triangolino).
-- `rispetto` = [fronte, retro, sinistra (−X), destra (+X)]: spazio per operatore, apertura sportelli, manutenzione, cambio formato.
-- `attacchi`: coordinate **locali** dal centro, z dal pavimento. Gli id `in` e `out` per il prodotto, altri per le utenze.
-- `pos` = [x, y, rot]: solo per le esistenti (le nuove stanno in `varianti`).
-- `modello`: STEP/STP, IGES/IGS, BREP, FCStd (FreeCAD e Blender); GLB, glTF, OBJ, FBX, STL, PLY, USD (solo Blender). `unita_modello` per i mesh (default `m`), `rot_modello` in gradi se il fronte del modello non è su −Y.
-- `moduli`: i pezzi in cui arriva smontata, per il controllo del passaggio dalle porte.
+- `id`: short (M1, E1), used in the plan, connections and flows. `stato` (status): `nuova` (new, default) or `esistente` (existing).
+- `dim` = [L along X, P along Y, H]; the pose is the **centre** of L×P. The front, i.e. the operator side, faces local −Y (a small triangle in the plan).
+- `rispetto` (clearance) = [front, back, left (−X), right (+X)]: space for the operator, door opening, maintenance, format change.
+- `attacchi` (connection points): **local** coordinates from the centre, z from the floor. The ids `in` and `out` are for the product, others for utilities.
+- `pos` = [x, y, rot]: only for existing machines (new ones live in `varianti`).
+- `modello` (model): STEP/STP, IGES/IGS, BREP, FCStd (FreeCAD and Blender); GLB, glTF, OBJ, FBX, STL, PLY, USD (Blender only). `unita_modello` for meshes (default `m`), `rot_modello` in degrees if the model's front is not on −Y.
+- `moduli` (modules): the pieces it ships in when disassembled, for the door passage check.
 
 ## collegamenti
 ```json
@@ -57,7 +57,7 @@ Unità: **millimetri** e **gradi**. Origine: un angolo del locale (di solito que
 {"da": "M2.out", "a": "M3.in", "tipo": "nastro", "larghezza": 400}
 {"da": "Aria 6 bar", "a": "M1.aria", "tipo": "tubo"}
 ```
-Estremi: `macchina.attacco` oppure l'id di un'utenza. Tipi: `diretto` (accoppiate, gli attacchi devono coincidere), `nastro` (banda larga `larghezza`, default 400, con la freccia di flusso e la lunghezza), `tubo`, `cavo` (tratteggiati). La pianta li disegna dritti: per un percorso con curve spezzalo in più collegamenti con un'utenza o un punto di appoggio in mezzo.
+Ends: `macchina.attacco` (machine.connection) or the id of a utility. Types: `diretto` (direct: coupled machines, the connection points must match), `nastro` (conveyor: a band `larghezza` wide, default 400, with the flow arrow and the length), `tubo` (pipe), `cavo` (cable) (dashed). The plan draws them straight: for a path with bends, split it into several connections with a utility or a support point in between.
 
 ## regole (default)
-`corsia_min` 1000 · `margine_altezza` 200 (sotto altezza utile e travi) · `margine_porta` 100 · `tolleranza` 20 (attacchi diretti) · `altezza_libera_corsia` 2200 (nastri sopra le corsie).
+`corsia_min` 1000 · `margine_altezza` 200 (under clear height and beams) · `margine_porta` 100 · `tolleranza` 20 (direct connections) · `altezza_libera_corsia` 2200 (conveyors over aisles).

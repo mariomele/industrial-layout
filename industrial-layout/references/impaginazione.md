@@ -1,8 +1,9 @@
-# Impaginazione: fogli, stili, cartiglio
+# Page layout: sheets, styles, title block
 
-Leggila prima del primo foglio di un progetto e quando l'utente chiede un'impaginazione diversa.
+Read this before the first sheet of a project and when the user asks for a different page layout.
 
-## Il blocco `impaginazione`
+## The `impaginazione` block
+`impaginazione` (page layout):
 ```json
 "impaginazione": {
   "logo": "source/logo.svg", "logo_chiaro": "source/logo_bianco.svg",
@@ -13,32 +14,34 @@ Leggila prima del primo foglio di un progetto e quando l'utente chiede un'impagi
   "note": ["Altezza utile sotto catena 6,0 m; carroponte a 4,2 m sotto trave."]
 }
 ```
-- `logo`: SVG o PNG trasparente, del **fornitore** (chi fa l'offerta). Senza logo esce il nome dell'azienda nel colore del brand.
-- `logo_chiaro`: per gli stili `nero` e `blueprint`. Se manca, il logo diventa bianco con un filtro: va bene per loghi a un colore, non per loghi con più colori.
-- `nord`: gradi della freccia del nord; senza il campo la freccia non c'è.
-- `revisioni`: la tavola mostra le ultime tre; a ogni modifica mandata al cliente aggiungi una revisione (B, C…).
-- `note`: si aggiungono alle tre note fisse (quote in mm, ingombri del costruttore, layout indicativo da verificare in sito).
+- `logo`: SVG or transparent PNG of the **supplier** (whoever makes the offer). Without a logo, the company name appears in the brand colour.
+- `logo_chiaro` (light logo): for the `nero` (black) and `blueprint` styles. If missing, a filter turns the logo white: fine for one-colour logos, not for multi-colour ones.
+- `nord` (north): degrees of the north arrow; without the field there is no arrow.
+- `revisioni` (revisions): the drawing shows the last three. Add a revision (B, C…) for every change sent to the client.
+- `note` (notes): added to the three fixed notes (dimensions in mm, footprints from the manufacturer, indicative layout to be checked on site).
 
-## Modelli
-| modello | formato | per chi | cosa c'è |
+## Templates
+| modello | format | for whom | contents |
 |---|---|---|---|
-| `tavola` | A3 orizzontale | ufficio tecnico, allegato all'offerta | pianta in scala vera, legenda, macchine, dati, controlli, note, cartiglio con firma |
-| `scheda` | A4 verticale | mail al cliente | vista 3D, pianta piccola, dati, legenda, controlli |
-| `presentazione` | A3 orizzontale, più pagine | riunione col cliente | copertina, una pagina per variante, viste 3D, confronto, note e approvazione |
-| `flussi` | A3 orizzontale | proposta di miglioramento | due piante prima/dopo con i percorsi, numeri chiave, tabella per flusso (vedi `flussi.md`) |
+| `tavola` | A3 landscape | engineering office, attached to the offer | true-scale plan, legend, machines, data, checks, notes, title block with signature |
+| `scheda` | A4 portrait | email to the client | 3D view, small plan, data, legend, checks |
+| `presentazione` | A3 landscape, several pages | meeting with the client | cover, one page per variant, 3D views, comparison, notes and approval |
+| `flussi` | A3 landscape | improvement proposal | two before/after plans with paths, key numbers, table per flow (see `flussi.md`) |
 
-La pianta dei fogli è `pianta.py --nudo`, un SVG vettoriale messo alla sua misura: la scala scritta vale sulla carta stampata al 100%. Scale usate: 1:20, 25, 50, 100, 150, 200, 250, 500, 1000, 2000; si prende la più grande che ci sta.
-Le viste 3D vengono da `--render <cartella>` con i file `<variante>_vista_34_a.png` ecc. di `bl_layout.py`; senza render la scheda e la presentazione escono senza immagini 3D.
+(`tavola` = drawing sheet, `scheda` = data sheet, `presentazione` = presentation, `flussi` = flows.)
 
-## Stili
-| stile | sfondo | quando |
+The plan on the sheets is `pianta.py --nudo`, a vector SVG placed at its true size: the written scale holds on paper printed at 100%. Scales used: 1:20, 25, 50, 100, 150, 200, 250, 500, 1000, 2000; the largest that fits is chosen.
+The 3D views come from `--render <cartella>` with the files `<variante>_vista_34_a.png` etc. from `bl_layout.py`. Without renders, the data sheet and the presentation have no 3D images.
+
+## Styles
+| stile | background | when |
 |---|---|---|
-| `bianco` | bianco | stampa, allegati d'offerta, ufficio tecnico |
-| `nero` | quasi nero | presentazione a schermo, video |
-| `panna` | carta calda | presentazioni commerciali, effetto disegno a mano |
-| `blueprint` | blu tecnico, linee bianche | tavola d'effetto, copertine |
+| `bianco` | white | print, offer attachments, engineering office |
+| `nero` | near black | on-screen presentation, video |
+| `panna` | warm paper | sales presentations, hand-drawn look |
+| `blueprint` | technical blue, white lines | showpiece drawing, covers |
 
-Le macchine nuove prendono `colore` (in `blueprint` sono bianche), le esistenti grigio. I colori sono in `layout_lib.STILI` e nelle variabili CSS di `assets/impaginazione/fogli.css`: un nuovo stile si aggiunge lì, una riga.
+New machines take `colore` (white in `blueprint`), existing ones are grey. The colours are in `layout_lib.STILI` and in the CSS variables of `assets/impaginazione/fogli.css`: a new style is added there, one line.
 
-## Controllo prima di consegnare
-Apri il PNG (prima pagina) e cerca: testo che esce da un riquadro, logo mancante o schiacciato, etichette sovrapposte in pianta (con molte macchine piccole, scala più grande o una pianta per zona), note che coprono il disegno, cartiglio con campi `—` che il cliente si aspetta compilati (n. offerta, redatto). Le date del foglio sono quelle di oggi.
+## Check before delivery
+Open the PNG (first page) and look for: text spilling out of a box, a missing or squashed logo, overlapping labels in the plan (with many small machines, use a larger scale or one plan per area), notes covering the drawing, title block fields left as `—` that the client expects filled in (offer no., drawn by). The dates on the sheet are today's.
