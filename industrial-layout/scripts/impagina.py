@@ -10,6 +10,7 @@ import sys, os, subprocess, datetime, html, re, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from layout_lib import load, poses, stile, it
 from layout_check import check
+from lingua import tr_html
 
 K = os.path.dirname(os.path.abspath(__file__))
 CSS = os.path.join(K, '..', 'assets', 'impaginazione', 'fogli.css')
@@ -18,7 +19,7 @@ CHROME = next((p for p in ('/Applications/Google Chrome.app/Contents/MacOS/Googl
 
 a = sys.argv[1:]
 opt = {}
-for k in ('--modello', '--variante', '--stile', '--render', '--prima', '--dopo'):
+for k in ('--modello', '--variante', '--stile', '--render', '--prima', '--dopo', '--lingua'):
     if k in a:
         opt[k[2:]] = a.pop(a.index(k) + 1)
         a.remove(k)
@@ -29,6 +30,7 @@ modello = opt.get('modello', 'tavola')
 var = opt.get('variante') or d.get('variante')
 vars_ = list(d.get('varianti', {})) or [None]
 ST = stile(d, opt.get('stile'))
+LANG = opt.get('lingua') or d.get('lingua') or 'it'
 P = d.get('impaginazione', {})
 esc = lambda s: html.escape(str(s))
 rgb = lambda c: '#%02x%02x%02x' % tuple(c)
@@ -43,12 +45,12 @@ sp = d.get('spazio') or {}
 
 def pianta(v, w, h, fl=False):
     """Drawing-only plan for a w x h mm frame: (svg path, scale denominator)."""
-    cmd = [sys.executable, os.path.join(K, 'pianta.py'), src, out] + ([v] if v else []) + ['--nudo', f'{w}x{h}'] + (['--stile', opt['stile']] if opt.get('stile') else []) + (['--flussi'] if fl else [])
+    cmd = [sys.executable, os.path.join(K, 'pianta.py'), src, out] + ([v] if v else []) + ['--nudo', f'{w}x{h}'] + (['--stile', opt['stile']] if opt.get('stile') else []) + (['--flussi'] if fl else []) + ['--lingua', LANG]
     r = subprocess.run(cmd, capture_output=True, text=True)
     m = re.search(r'scala 1:(\d+)', r.stdout)
     if not m:
         sys.exit('ERR pianta.py: ' + (r.stdout + r.stderr)[-500:])
-    svg = os.path.join(out, f"pianta_{v or 'base'}" + (f"_{opt['stile']}" if opt.get('stile') else '') + ('_flussi' if fl else '') + '_nudo.svg')
+    svg = os.path.join(out, f"pianta_{v or 'base'}" + (f"_{opt['stile']}" if opt.get('stile') else '') + ('_flussi' if fl else '') + '_nudo' + ('_en' if LANG == 'en' else '') + '.svg')
     return svg, int(m.group(1))
 
 
@@ -313,7 +315,8 @@ css_vars = (f"--bg:{rgb(ST['bg'])};--ink:{rgb(ST['ink'])};--accent:{rgb(ST['nuov
             f"--muted:{mixc(ST['ink'], ST['bg'], .42)};--line:{mixc(ST['ink'], ST['bg'], .78)};--panel:{mixc(ST['ink'], ST['bg'], .93)}")
 size = '210mm 297mm' if modello == 'scheda' else '420mm 297mm'
 doc = f'<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>{esc(d.get("progetto", "Layout"))}</title><link rel="stylesheet" href="file://{os.path.abspath(CSS)}"><style>:root{{{css_vars}}} @page{{size:{size}}}{" .marchio img{filter:brightness(0) invert(1)}" if dark and P.get("logo_chiaro") is None else ""}</style></head><body>{body}</body></html>'
-stem = os.path.join(out, (f"flussi_{opt.get('prima') or vars_[0]}" if modello == 'flussi' else f"{modello}_{var or 'base'}")+ (f"_{opt['stile']}" if opt.get('stile') else ''))
+doc = tr_html(doc, LANG)
+stem = os.path.join(out, (f"flussi_{opt.get('prima') or vars_[0]}" if modello == 'flussi' else f"{modello}_{var or 'base'}")+ (f"_{opt['stile']}" if opt.get('stile') else '') + ('_en' if LANG == 'en' else ''))
 open(stem + '.html', 'w', encoding='utf-8').write(doc)
 if not CHROME:
     sys.exit(f"ERR serve Chrome o Chromium per il PDF; l'HTML è in {stem}.html")

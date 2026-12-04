@@ -11,20 +11,24 @@ from ezdxf.addons import Importer
 from ezdxf.addons.drawing import RenderContext, Frontend, layout, pymupdf, config
 from shapely.geometry import Polygon, LineString, Point
 from shapely.ops import unary_union
+from lingua import tr as tr_lang
 from layout_lib import load, poses, rect, box, endpoint, wall_angle, to_world, it, stile
 from layout_check import check, zones
 from flussi import flussi, TIPI
 
 args = sys.argv[1:]
 st_name = args.pop(args.index('--stile') + 1) if '--stile' in args else None
+LANG = args.pop(args.index('--lingua') + 1) if '--lingua' in args else None
 nudo = args.pop(args.index('--nudo') + 1) if '--nudo' in args else None  # WxH mm: drawing only, for a frame of the paginated sheet
 fl = '--flussi' in args  # draw the work flows (flussi.py) over the plan
-args = [a for a in args if a not in ('--stile', '--nudo', '--flussi')]
+args = [a for a in args if a not in ('--stile', '--nudo', '--flussi', '--lingua')]
 FW, FH = map(float, nudo.split('x')) if nudo else (400, 277)
 src, out = args[0], args[1]
 d = load(src)
 var = args[2] if len(args) > 2 else d.get('variante')
 ST = stile(d, st_name)
+LANG = LANG or d.get('lingua') or 'it'
+T = lambda x: tr_lang(x, LANG)
 here = os.path.dirname(os.path.abspath(src))
 M = {m['id']: m for m in d['macchine']}
 ps = poses(d, var)
@@ -56,7 +60,7 @@ s = 0.72 * t  # small text
 
 
 def text(s_, xy, h=None, layer='TESTI', align=TextEntityAlignment.MIDDLE_CENTER):
-    msp.add_text(s_, height=h or s, dxfattribs={'layer': layer}).set_placement(xy, align=align)
+    msp.add_text(T(s_), height=h or s, dxfattribs={'layer': layer}).set_placement(xy, align=align)
 
 
 def fill(g, layer, alpha=0.0, rgb=None, pattern=None):
@@ -238,10 +242,10 @@ if not nudo:  # the paginated sheets (impagina.py) draw their own table and titl
              f"Variante {var or '-'} · scala 1:{den} su A3 · {datetime.date.today():%d/%m/%Y}",
              f"Controlli: {err} errori, {len(problems) - err} avvisi" + ''.join(f"\\P!{n} {p[1]}" for n, p in enumerate(problems[:8], 1)),
              "Layout indicativo per l'offerta: quote e ingombri da verificare in sito prima dell'ordine."]
-    msp.add_mtext('\\P'.join(lines), dxfattribs={'layer': 'TESTI', 'char_height': s, 'attachment_point': 1}).set_location((bx0, ty))
+    msp.add_mtext('\\P'.join(T(x) for x in lines), dxfattribs={'layer': 'TESTI', 'char_height': s, 'attachment_point': 1}).set_location((bx0, ty))
 
 os.makedirs(out, exist_ok=True)
-stem = os.path.join(out, f"pianta_{var or 'base'}" + (f'_{st_name}' if st_name else '') + ('_flussi' if fl else '') + ('_nudo' if nudo else ''))
+stem = os.path.join(out, f"pianta_{var or 'base'}" + (f'_{st_name}' if st_name else '') + ('_flussi' if fl else '') + ('_nudo' if nudo else '') + ('_en' if LANG == 'en' else ''))
 doc.saveas(stem + '.dxf')
 be = pymupdf.PyMuPdfBackend()
 Frontend(RenderContext(doc), be, config=config.Configuration(background_policy=config.BackgroundPolicy.CUSTOM, custom_bg_color='#%02x%02x%02x' % BG, color_policy=config.ColorPolicy.COLOR)).draw_layout(msp)

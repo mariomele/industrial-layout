@@ -74,6 +74,7 @@ Tested on macOS (Apple Silicon). *Provata su macOS (Apple Silicon).*
 | [FreeCAD](https://www.freecad.org) 1.x | intermediate and advanced levels, STEP/IGES, 3D clashes · livelli intermedio e avanzato, interferenze 3D | `brew install --cask freecad` |
 | [Blender](https://www.blender.org) 5.x | advanced level, renders, GLB, scans · livello avanzato, render, scansioni | `brew install --cask blender` |
 | [Blender Product Video](https://github.com/mariomele/blender-product-video) skill | real machine models in Blender (`import_model.py`), Cycles on GPU · modelli veri in Blender | `git clone https://github.com/mariomele/blender-product-video.git && cp -R blender-product-video/blender-product-video ~/.claude/skills/` |
+| [Blender Skills](https://github.com/arjun988/blender-skills) *(optional · facoltativo)* | 94 Blender skills (modelling, materials, lighting, rendering) for better 3D scenes · *94 skill per Blender per scene 3D migliori* | `claude plugin marketplace add arjun988/blender-skills`, then `claude plugin install blender-skills@arjun988` |
 | LibreDWG | DWG files of the building · DWG del capannone | `brew install libredwg` |
 | Poppler (`pdftocairo`) | reading vector PDF drawings · leggere disegni PDF vettoriali | `brew install poppler` |
 
@@ -96,3 +97,6 @@ Then in Claude Code · *Poi in Claude Code*: *"The client wants to see how the f
 
 ## License · Licenza
 MIT
+
+---
+<p align="center">Created by <b>Mario Mele</b></p>

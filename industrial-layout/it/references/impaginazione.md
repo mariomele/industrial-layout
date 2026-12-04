@@ -42,3 +42,6 @@ Le macchine nuove prendono `colore` (in `blueprint` sono bianche), le esistenti 
 
 ## Controllo prima di consegnare
 Apri il PNG (prima pagina) e cerca: testo che esce da un riquadro, logo mancante o schiacciato, etichette sovrapposte in pianta (con molte macchine piccole, scala più grande o una pianta per zona), note che coprono il disegno, cartiglio con campi `—` che il cliente si aspetta compilati (n. offerta, redatto). Le date del foglio sono quelle di oggi.
+
+## Lingua
+`--lingua en` (o `"lingua": "en"` nel layout.json) stampa fogli, pianta e messaggi dei controlli in inglese, con il punto decimale; predefinita `it`. I file prendono il suffisso `_en`. I nomi scritti nel layout.json (progetto, cliente, macchine, note, flussi) restano come scritti: per un cliente estero scrivili in inglese. Le traduzioni sono in `scripts/lingua.py`.

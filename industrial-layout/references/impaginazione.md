@@ -45,3 +45,6 @@ New machines take `colore` (white in `blueprint`), existing ones are grey. The c
 
 ## Check before delivery
 Open the PNG (first page) and look for: text spilling out of a box, a missing or squashed logo, overlapping labels in the plan (with many small machines, use a larger scale or one plan per area), notes covering the drawing, title block fields left as `—` that the client expects filled in (offer no., drawn by). The dates on the sheet are today's.
+
+## Language
+`--lingua en` (or `"lingua": "en"` in layout.json) prints every sheet, plan and check message in English, with decimal points; default `it`. Files get an `_en` suffix. Names you write in layout.json (project, client, machines, notes, flows) are printed as written: write them in English for a foreign client. Translations live in `scripts/lingua.py`.

@@ -113,7 +113,7 @@ Costruisce locale (scansione allineata o muri dalla pianta, con le porte), pilas
 
 ## 6. Fogli e consegna
 ```
-$UV $K/impagina.py layout.json fogli --modello tavola --variante A [--stile panna] [--render render]
+$UV $K/impagina.py layout.json fogli --modello tavola --variante A [--stile panna] [--lingua en] [--render render]
 $UV $K/impagina.py layout.json fogli --modello scheda --variante A --render render
 $UV $K/impagina.py layout.json fogli --modello presentazione --render render
 ```

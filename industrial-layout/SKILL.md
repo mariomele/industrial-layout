@@ -119,7 +119,7 @@ Builds the room (aligned scan or walls from the floor plan, with doors), columns
 
 ## 6. Sheets and delivery
 ```
-$UV $K/impagina.py layout.json fogli --modello tavola --variante A [--stile panna] [--render render]
+$UV $K/impagina.py layout.json fogli --modello tavola --variante A [--stile panna] [--lingua en] [--render render]
 $UV $K/impagina.py layout.json fogli --modello scheda --variante A --render render
 $UV $K/impagina.py layout.json fogli --modello presentazione --render render
 ```
