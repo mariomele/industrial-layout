@@ -39,6 +39,10 @@
 | **Intermediate · Intermedio** | 2D plan to scale in the client's hall: existing machines, pillars, doors, forklift aisles, utilities, service areas, layered DXF. *Pianta 2D in scala nel capannone del cliente, DXF a layer.* |
 | **Advanced · Avanzato** | All of it in 3D: real models, phone or laser scan of the hall, beams and crane heights, 3D clashes, renders and GLB. *Tutto in 3D, con scansione, interferenze, render e GLB.* |
 
+| Base | Intermediate · Intermedio | Advanced · Avanzato |
+|---|---|---|
+| ![Base](docs/assets/examples/livello_base.jpg) | ![Intermediate](docs/assets/examples/livello_intermedio.jpg) | ![Advanced](docs/assets/examples/3d_vista_34_a.jpg) |
+
 | 3D view · Vista 3D | Eye level · Ad altezza d'uomo | Blueprint |
 |---|---|---|
 | ![3D view](docs/assets/examples/3d_vista_34_a.jpg) | ![Eye level](docs/assets/examples/3d_occhio.jpg) | ![Blueprint 3D](docs/assets/examples/3d_blueprint.jpg) |
